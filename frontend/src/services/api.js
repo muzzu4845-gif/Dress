@@ -1,4 +1,18 @@
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'https://stylehub-backend-muzzu4845-gifs-projects.vercel.app/api';
+const PRODUCTION_API_URL = 'https://stylehub-backend-muzzu4845-gifs-projects.vercel.app/api';
+
+const resolveApiBaseUrl = () => {
+  const rawEnvUrl = import.meta.env.VITE_API_URL ? import.meta.env.VITE_API_URL.trim() : '';
+  const isLocalhostUrl = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/i.test(rawEnvUrl);
+
+  if (!rawEnvUrl || (import.meta.env.PROD && isLocalhostUrl)) {
+    return PRODUCTION_API_URL;
+  }
+
+  const normalized = rawEnvUrl.replace(/\/+$/, '');
+  return normalized.endsWith('/api') ? normalized : `${normalized}/api`;
+};
+
+const API_BASE_URL = resolveApiBaseUrl();
 
 export const apiRequest = async (endpoint, options = {}) => {
   const url = `${API_BASE_URL}${endpoint}`;

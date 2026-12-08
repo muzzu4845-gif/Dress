@@ -18,6 +18,11 @@ connectDB();
 
 const app = express();
 
+const envOrigins = (process.env.CLIENT_URL || '')
+  .split(',')
+  .map((s) => s.trim())
+  .filter(Boolean);
+
 const allowedOrigins = [
   'http://localhost:3000',
   'http://localhost:3001',
@@ -25,16 +30,20 @@ const allowedOrigins = [
   'http://127.0.0.1:3000',
   'http://127.0.0.1:5173',
   'https://stylehub-dress.vercel.app',
-  process.env.CLIENT_URL
-].filter(Boolean);
+  ...envOrigins
+];
 
 app.use(
   cors({
     origin: function (origin, callback) {
-      if (!origin || allowedOrigins.indexOf(origin) !== -1) {
+      if (
+        !origin ||
+        allowedOrigins.includes(origin) ||
+        /^https:\/\/stylehub-[a-z0-9-]+\.vercel\.app$/i.test(origin)
+      ) {
         callback(null, true);
       } else {
-        callback(null, true);
+        callback(new Error('Not allowed by CORS'));
       }
     },
     credentials: true,
@@ -67,7 +76,8 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-app.get('/api/test-db', (req, res) => {
+app.get('/api/test-db', async (req, res) => {
+  await connectDB();
   const hasMongoUri = Boolean(process.env.MONGO_URI);
   const isAtlas = process.env.MONGO_URI ? process.env.MONGO_URI.includes('mongodb+srv') : false;
   const readyState = mongoose.connection.readyState;
@@ -80,13 +90,26 @@ app.get('/api/test-db', (req, res) => {
   });
 });
 
-app.use(async (req, res, next) => {
+app.use('/api', async (req, res, next) => {
+  if (req.path === '/health' || req.path === '/test-db') {
+    return next();
+  }
   try {
-    await connectDB();
+    const connected = await connectDB();
+    if (!connected && mongoose.connection.readyState !== 1) {
+      return res.status(503).json({
+        success: false,
+        message: 'Database connection unavailable. Please verify MONGO_URI and Atlas network access.'
+      });
+    }
+    next();
   } catch (err) {
     console.error('Database connection error in request:', err);
+    return res.status(503).json({
+      success: false,
+      message: 'Database connection failed.'
+    });
   }
-  next();
 });
 
 app.use('/api/auth', authRoutes);

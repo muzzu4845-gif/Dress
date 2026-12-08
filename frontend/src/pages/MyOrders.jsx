@@ -14,7 +14,7 @@ const MyOrders = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (!currentUser) {
+    if (!currentUser?.token) {
       navigate('/login?redirect=/orders');
       return;
     }

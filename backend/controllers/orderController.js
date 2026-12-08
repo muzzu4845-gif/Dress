@@ -35,7 +35,7 @@ export const createOrder = async (req, res) => {
             name: c.product.name,
             image: c.product.image,
             price: c.product.price,
-            selectedSize: c.size || 'M',
+            selectedSize: c.selectedSize || c.size || 'M',
             quantity: c.quantity || 1
           }));
       }

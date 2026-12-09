@@ -122,6 +122,11 @@
   width: 100%;
 }
 
+.admin-nav-link {
+  color: var(--accent-gold-text);
+  font-weight: 700;
+}
+
 .navbar-actions {
   display: flex;
   align-items: center;

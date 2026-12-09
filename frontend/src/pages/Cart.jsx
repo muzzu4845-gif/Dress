@@ -58,7 +58,7 @@ const Cart = () => {
     setPromoError('');
     if (promoCode.trim().toUpperCase() === 'STYLE10') {
       setDiscountApplied(true);
-      showToast('10% Coupon STYLE10 Applied Successfully! 🎉');
+      showToast('10% coupon STYLE10 applied.');
     } else {
       setPromoError('Invalid coupon code. Try using STYLE10');
     }
@@ -151,7 +151,7 @@ const Cart = () => {
               });
               setOrderComplete(verifyRes.order);
               clearCart();
-              showToast('Payment verified & order placed successfully! 🎉');
+              showToast('Payment verified and order placed successfully.');
             } catch (vErr) {
               showToast(vErr.message || 'Payment verification failed', 'info');
             }
@@ -174,7 +174,7 @@ const Cart = () => {
         });
         setOrderComplete(verifyRes.order);
         clearCart();
-        showToast('Order placed successfully (Razorpay Test Mode Confirmed)! 🎉');
+        showToast('Order placed successfully (Razorpay Test Mode).');
       }
     } catch (err) {
       showToast(err.message || 'Checkout failed. Please check product stock.', 'info');
@@ -430,7 +430,7 @@ const Cart = () => {
                 </div>
                 {promoError && <p className="promo-error">{promoError}</p>}
                 {discountApplied && (
-                  <p className="promo-success">✨ 10% STYLEHUB VIP discount applied!</p>
+                  <p className="promo-success">10% STYLEHUB discount applied</p>
                 )}
               </form>
 

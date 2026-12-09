@@ -1,11 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { 
-  FiSearch, 
-  FiShoppingBag, 
-  FiHeart, 
-  FiMenu, 
-  FiX, 
+import {
+  FiSearch,
+  FiShoppingBag,
+  FiHeart,
+  FiMenu,
+  FiX,
   FiArrowRight,
   FiUser,
   FiLogOut,
@@ -19,14 +19,14 @@ const Navbar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
 
-  const { 
-    cartCount, 
-    wishlistCount, 
-    setIsCartOpen, 
-    setIsSearchOpen, 
-    currentUser, 
-    isAdmin, 
-    logout 
+  const {
+    cartCount,
+    wishlistCount,
+    setIsCartOpen,
+    setIsSearchOpen,
+    currentUser,
+    isAdmin,
+    logout
   } = useShop();
 
   const navigate = useNavigate();
@@ -35,6 +35,17 @@ const Navbar = () => {
     setMobileMenuOpen(false);
     setUserDropdownOpen(false);
   };
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false);
+        setUserDropdownOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   const handleCategoryNav = (slug) => {
     closeMenu();
@@ -51,7 +62,7 @@ const Navbar = () => {
     <>
       <div className="top-banner">
         <div className="top-banner-content">
-          <span>✨ Complimentary Express Shipping on all orders above ₹1,999</span>
+          <span>Complimentary Express Shipping on all orders above ₹1,999</span>
           <span className="banner-divider">|</span>
           <span className="banner-code">Use Code <strong>STYLE10</strong> for Extra 10% Off</span>
         </div>
@@ -95,7 +106,7 @@ const Navbar = () => {
               Contact
             </NavLink>
             {isAdmin && (
-              <NavLink to="/admin" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')} style={{ color: 'var(--accent-gold)' }}>
+              <NavLink to="/admin" className={({ isActive }) => (isActive ? 'nav-link admin-nav-link active' : 'nav-link admin-nav-link')}>
                 Admin
               </NavLink>
             )}

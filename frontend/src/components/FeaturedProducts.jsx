@@ -29,10 +29,9 @@ const FeaturedProducts = () => {
       <div className="section-container">
         <div className="featured-top-bar">
           <div>
-            <div className="section-badge">Curated Selection</div>
-            <h2 className="section-title">Featured Products</h2>
+            <h2 className="section-title">Featured Essentials</h2>
             <p className="section-subtitle">
-              Handpicked pieces designed with superior craftsmanship and modern aesthetics.
+              Handpicked garments crafted with heavyweight organic cotton and clean architectural drape.
             </p>
           </div>
 

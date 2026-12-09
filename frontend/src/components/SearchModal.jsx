@@ -17,10 +17,15 @@ const SearchModal = () => {
     } else {
       document.body.style.overflow = 'unset';
     }
+    const handleEsc = (e) => {
+      if (e.key === 'Escape' && isSearchOpen) setIsSearchOpen(false);
+    };
+    window.addEventListener('keydown', handleEsc);
     return () => {
       document.body.style.overflow = 'unset';
+      window.removeEventListener('keydown', handleEsc);
     };
-  }, [isSearchOpen]);
+  }, [isSearchOpen, setIsSearchOpen]);
 
   if (!isSearchOpen) return null;
 
@@ -44,7 +49,13 @@ const SearchModal = () => {
 
   return (
     <div className="search-overlay" onClick={() => setIsSearchOpen(false)}>
-      <div className="search-modal-container" onClick={(e) => e.stopPropagation()}>
+      <div
+        className="search-modal-container"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Search catalog"
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className="search-input-wrapper">
           <FiSearch className="search-modal-icon" size={24} />
           <input

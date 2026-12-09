@@ -1,12 +1,12 @@
 import React, { useState, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { FiFilter, FiSearch, FiSliders, FiX, FiCheck } from 'react-icons/fi';
+import { FiSearch, FiSliders, FiX, FiCheck } from 'react-icons/fi';
 import ProductCard from '../components/ProductCard';
 import { useShop } from '../context/ShopContext';
 import '../styles/Products.css';
 
 const Shop = () => {
-  const { products, formatPrice } = useShop();
+  const { products } = useShop();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const categoryParam = searchParams.get('category') || 'all';

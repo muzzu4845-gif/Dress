@@ -72,11 +72,9 @@ const Contact = () => {
     <div className="contact-page">
       <div className="contact-hero-banner">
         <div className="section-container">
-          <span className="contact-badge">Client Concierge</span>
           <h1 className="contact-title">We'd Love to Hear From You</h1>
           <p className="contact-subtitle">
-            Whether you have questions about sizing, bespoke orders, or order status, 
-            our dedicated advisors are here to assist you.
+            Questions about sizing, test orders, or catalog items? Send a message below using the demo concierge form.
           </p>
         </div>
       </div>
@@ -182,45 +180,35 @@ const Contact = () => {
 
         <div className="contact-info-column">
           <div className="info-card">
-            <h3>Direct Channels</h3>
-            
+            <h3>Demo Concierge Info</h3>
+
             <div className="info-item">
-              <div className="info-icon"><FiMail size={20} /></div>
+              <div className="info-icon"><FiMail size={20} aria-hidden="true" /></div>
               <div>
-                <h5>Email Concierge</h5>
-                <p>care@stylehub.com</p>
-                <span>For corporate inquiries: partners@stylehub.com</span>
+                <h5>Demo Contact Email</h5>
+                <p>demo@stylehub.example</p>
+                <span>Simulated inquiry form for portfolio review</span>
               </div>
             </div>
 
             <div className="info-item">
-              <div className="info-icon"><FiPhone size={20} /></div>
+              <div className="info-icon"><FiClock size={20} aria-hidden="true" /></div>
               <div>
-                <h5>Phone Support</h5>
-                <p>+91 (080) 4120-8899</p>
-                <span>Toll Free: 1800-209-STYLE</span>
-              </div>
-            </div>
-
-            <div className="info-item">
-              <div className="info-icon"><FiClock size={20} /></div>
-              <div>
-                <h5>Working Hours</h5>
-                <p>Monday through Sunday</p>
-                <span>10:00 AM – 8:00 PM IST</span>
+                <h5>Storefront Mode</h5>
+                <p>Demo E-Commerce Showcase</p>
+                <span>INR (₹) pricing · Test checkout enabled</span>
               </div>
             </div>
           </div>
 
           <div className="info-card flagships">
-            <h3>Flagship Boutiques</h3>
+            <h3>Atelier Note</h3>
             <div className="boutique-entry">
-              <h5>📍 Bengaluru Atelier</h5>
-              <p>42, 100 Feet Road, HAL 2nd Stage, Indiranagar, Bengaluru, KA 560038</p>
-            </div>
-            <div className="boutique-entry">
-              <h5>📍 Mumbai Experience Studio</h5>
-              <p>18 Linking Road, Bandra West, Mumbai, MH 400050</p>
+              <h5>Portfolio Demo Environment</h5>
+              <p>
+                STYLEHUB showcases an end-to-end MERN storefront for minimalist organic essentials.
+                No real physical retail locations or live payments are processed here.
+              </p>
             </div>
           </div>
         </div>
@@ -229,9 +217,8 @@ const Contact = () => {
       <section className="faq-section" id="faqs">
         <div className="section-container">
           <div className="section-header">
-            <div className="section-badge">Got Questions?</div>
             <h2 className="section-title">Frequently Asked Questions</h2>
-            <p className="section-subtitle">Quick answers to our most commonly inquired shopping topics.</p>
+            <p className="section-subtitle">Quick answers to common shopping and demo flow questions.</p>
           </div>
 
           <div className="faq-accordion">

@@ -1,12 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  FiInstagram, 
-  FiFacebook, 
-  FiTwitter, 
-  FiMapPin, 
-  FiMail, 
-  FiPhone
+import {
+  FiInstagram,
+  FiFacebook,
+  FiTwitter,
+  FiMapPin,
+  FiMail
 } from 'react-icons/fi';
 import { FaPinterestP, FaYoutube } from 'react-icons/fa';
 import '../styles/Footer.css';
@@ -14,32 +13,6 @@ import '../styles/Footer.css';
 const Footer = () => {
   return (
     <footer className="footer-root">
-      <div className="footer-perks">
-        <div className="footer-container perks-grid">
-          <div className="perk-box">
-            <span className="perk-num">01</span>
-            <div>
-              <h4>Ethical Sourcing</h4>
-              <p>100% sustainably farmed combed organic cotton and recycled packaging.</p>
-            </div>
-          </div>
-          <div className="perk-box">
-            <span className="perk-num">02</span>
-            <div>
-              <h4>Pan-India Express</h4>
-              <p>Fast track doorstep shipping with live tracking across 28,000+ pin codes.</p>
-            </div>
-          </div>
-          <div className="perk-box">
-            <span className="perk-num">03</span>
-            <div>
-              <h4>Easy 30-Day Returns</h4>
-              <p>Zero questions asked reverse pickups and instant store refunds.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
       <div className="footer-main">
         <div className="footer-container footer-grid">
           <div className="footer-col brand-col">
@@ -47,10 +20,10 @@ const Footer = () => {
               STYLE<span>HUB</span>
             </Link>
             <p className="brand-bio">
-              STYLEHUB is a contemporary Indian fashion atelier creating timeless, minimal, 
-              and premium clothing essentials for modern individuals.
+              A contemporary minimalist apparel storefront focused on heavyweight combed organic
+              cotton essentials and clean everyday silhouettes.
             </p>
-            
+
             <div className="footer-socials">
               <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="social-link">
                 <FiInstagram size={18} />
@@ -71,7 +44,7 @@ const Footer = () => {
           </div>
 
           <div className="footer-col">
-            <h4 className="footer-heading">Quick Links</h4>
+            <h4 className="footer-heading">Collections</h4>
             <ul className="footer-nav-list">
               <li><Link to="/">Home</Link></li>
               <li><Link to="/shop">All Collections</Link></li>
@@ -83,33 +56,28 @@ const Footer = () => {
           </div>
 
           <div className="footer-col">
-            <h4 className="footer-heading">Customer Support</h4>
+            <h4 className="footer-heading">Customer Care</h4>
             <ul className="footer-nav-list">
               <li><Link to="/contact">Contact Support</Link></li>
               <li><Link to="/cart">My Shopping Bag</Link></li>
               <li><Link to="/wishlist">Saved Wishlist</Link></li>
               <li><Link to="/orders">Order History & Tracking</Link></li>
               <li><Link to="/contact#faqs">Shipping & Delivery FAQs</Link></li>
-              <li><Link to="/contact#returns">30-Day Return Policy</Link></li>
             </ul>
           </div>
 
           <div className="footer-col">
-            <h4 className="footer-heading">Concierge & Flagship</h4>
+            <h4 className="footer-heading">Studio Info</h4>
             <div className="contact-item">
-              <FiMapPin className="contact-icon" size={18} />
-              <span>STYLEHUB Atelier, 42 Indiranagar 100ft Road, Bengaluru, KA 560038</span>
+              <FiMapPin className="contact-icon" size={18} aria-hidden="true" />
+              <span>STYLEHUB Demo Storefront · Portfolio Showcase</span>
             </div>
             <div className="contact-item">
-              <FiMail className="contact-icon" size={18} />
-              <span>concierge@stylehub.com</span>
-            </div>
-            <div className="contact-item">
-              <FiPhone className="contact-icon" size={18} />
-              <span>+91 (080) 4120-8899</span>
+              <FiMail className="contact-icon" size={18} aria-hidden="true" />
+              <span>demo@stylehub.example</span>
             </div>
             <div className="operating-hours">
-              <span>Mon – Sun: 10:00 AM – 8:00 PM IST</span>
+              <span>Test checkout enabled (Razorpay Test Mode & COD)</span>
             </div>
           </div>
         </div>
@@ -118,15 +86,14 @@ const Footer = () => {
       <div className="footer-bottom">
         <div className="footer-container bottom-flex">
           <p className="copyright-text">
-            © {new Date().getFullYear()} STYLEHUB Fashion Private Limited. All rights reserved.
+            © {new Date().getFullYear()} STYLEHUB — Demo Fashion Storefront.
           </p>
-          
+
           <div className="payment-badges">
+            <span className="pay-tag">Demo Mode</span>
+            <span className="pay-tag">Razorpay Test</span>
             <span className="pay-tag">UPI</span>
-            <span className="pay-tag">VISA</span>
-            <span className="pay-tag">Mastercard</span>
-            <span className="pay-tag">RuPay</span>
-            <span className="pay-tag">NetBanking</span>
+            <span className="pay-tag">Cards</span>
             <span className="pay-tag">Cash on Delivery</span>
           </div>
         </div>

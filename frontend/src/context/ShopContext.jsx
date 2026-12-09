@@ -44,7 +44,6 @@ export const ShopProvider = ({ children }) => {
 
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
   const [toast, setToast] = useState({ message: '', type: 'success', visible: false });
 
   const showToast = useCallback((message, type = 'success') => {
@@ -154,14 +153,14 @@ export const ShopProvider = ({ children }) => {
   const login = async (email, password) => {
     const user = await authService.login(email, password);
     setCurrentUser(user);
-    showToast(`Welcome back, ${user.name}! ✨`);
+    showToast(`Welcome back, ${user.name}.`);
     return user;
   };
 
   const register = async (name, email, password) => {
     const user = await authService.register(name, email, password);
     setCurrentUser(user);
-    showToast(`Welcome to STYLEHUB, ${user.name}! 🎉`);
+    showToast(`Welcome to STYLEHUB, ${user.name}.`);
     return user;
   };
 
@@ -273,7 +272,7 @@ export const ShopProvider = ({ children }) => {
       showToast(`Removed "${product.name}" from wishlist`, 'info');
     } else {
       setWishlist((prev) => [...prev, product]);
-      showToast(`Saved "${product.name}" to wishlist! ❤️`);
+      showToast(`Saved "${product.name}" to wishlist`);
     }
 
     if (currentUser?.token) {
@@ -332,8 +331,6 @@ export const ShopProvider = ({ children }) => {
         setIsCartOpen,
         isSearchOpen,
         setIsSearchOpen,
-        searchQuery,
-        setSearchQuery,
         toast,
         showToast,
         addToCart,

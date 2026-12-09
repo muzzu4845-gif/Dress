@@ -1,28 +1,43 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { FiX, FiTrash2, FiPlus, FiMinus, FiArrowRight, FiShoppingBag } from 'react-icons/fi';
 import { useShop } from '../context/ShopContext';
 import '../styles/Modals.css';
 
 const CartDrawer = () => {
-  const { 
-    cart, 
-    cartCount, 
-    cartSubtotal, 
-    shippingFee, 
-    cartTotal, 
-    isCartOpen, 
-    setIsCartOpen, 
-    updateQuantity, 
-    removeFromCart, 
-    formatPrice 
+  const {
+    cart,
+    cartCount,
+    cartSubtotal,
+    shippingFee,
+    cartTotal,
+    isCartOpen,
+    setIsCartOpen,
+    updateQuantity,
+    removeFromCart,
+    formatPrice
   } = useShop();
+
+  useEffect(() => {
+    if (!isCartOpen) return;
+    const handleEsc = (e) => {
+      if (e.key === 'Escape') setIsCartOpen(false);
+    };
+    window.addEventListener('keydown', handleEsc);
+    return () => window.removeEventListener('keydown', handleEsc);
+  }, [isCartOpen, setIsCartOpen]);
 
   if (!isCartOpen) return null;
 
   return (
     <div className="drawer-overlay" onClick={() => setIsCartOpen(false)}>
-      <div className="cart-drawer" onClick={(e) => e.stopPropagation()}>
+      <div
+        className="cart-drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Shopping Bag"
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className="drawer-header">
           <div className="drawer-title-group">
             <h3>Shopping Bag</h3>
@@ -39,7 +54,7 @@ const CartDrawer = () => {
 
         <div className="shipping-progress-box">
           {cartSubtotal >= 1999 ? (
-            <p className="shipping-congrats">🎉 You've unlocked <strong>FREE Express Shipping</strong>!</p>
+            <p className="shipping-congrats">You have unlocked <strong>FREE Express Shipping</strong></p>
           ) : (
             <div className="progress-content">
               <p>Add <strong>{formatPrice(1999 - cartSubtotal)}</strong> more for FREE Shipping!</p>

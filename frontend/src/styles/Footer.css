@@ -11,47 +11,6 @@
   padding: 0 clamp(16px, 3.5vw, 32px);
 }
 
-.footer-perks {
-  padding: clamp(32px, 4vw, 48px) 0;
-  border-bottom: 1px solid var(--border-color);
-  background-color: var(--bg-beige-light);
-}
-
-.perks-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(20px, 3vw, 36px);
-}
-
-.perk-box {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  padding: 8px 0;
-}
-
-.perk-num {
-  font-family: var(--font-serif);
-  font-size: 1.8rem;
-  font-weight: 600;
-  color: var(--accent-gold);
-  line-height: 1;
-  flex-shrink: 0;
-}
-
-.perk-box h4 {
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin-bottom: 4px;
-}
-
-.perk-box p {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  line-height: 1.5;
-}
-
 .footer-main {
   padding: clamp(48px, 6vw, 72px) 0 clamp(40px, 5vw, 56px);
 }

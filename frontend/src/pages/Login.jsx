@@ -99,14 +99,14 @@ const Login = () => {
               className="demo-btn"
               onClick={() => handleFillDemo('admin@stylehub.com', 'AdminPassword123!')}
             >
-              👑 Fill Admin
+              Fill Admin Demo
             </button>
             <button
               type="button"
               className="demo-btn"
               onClick={() => handleFillDemo('user@stylehub.com', 'UserPassword123!')}
             >
-              🛍️ Fill Customer
+              Fill Customer Demo
             </button>
           </div>
         </div>

@@ -73,7 +73,7 @@ const Newsletter = () => {
               </div>
               {error && <p className="error-message">{error}</p>}
               <p className="privacy-note">
-                🔒 We respect your privacy. No spam, ever. Unsubscribe at any time.
+                We respect your privacy. No spam, unsubscribe at any time.
               </p>
             </form>
           )}
